@@ -39,46 +39,31 @@ public class Notas {
 		this.notasBase = notasBase;
 	}
 	
-	public void addNotaSalida(String notaSalida) {
-		if (notasSalida[1] == null || notasSalida[2] == null) {			
-			for (int i = 0; i < notasSalida.length; i++) {
-				if(notasSalida[i] == null) {
-					notasSalida[i] = notaSalida;
-				}
-			}
-		} else {
-			String aux = notasSalida[1];
-			notasSalida[1] = notaSalida;
-			notasSalida[2] = aux;
-		}
+	private void addNota(String[] notas, String nota) {
+	    if (notas[1] == null || notas[2] == null) {
+	        for (int i = 0; i < notas.length; i++) {
+	            if (notas[i] == null) {
+	                notas[i] = nota;
+	                return;
+	            }
+	        }
+	    } else {
+	        String aux = notas[1];
+	        notas[1] = nota;
+	        notas[2] = aux;
+	    }
 	}
 	
-	public void addNotaCorazon(String notaCorazon) {
-		if (notasCorazon[1] == null || notasCorazon[2] == null) {			
-			for (int i = 0; i < notasCorazon.length; i++) {
-				if(notasCorazon[i] == null) {
-					notasCorazon[i] = notaCorazon;
-				}
-			}
-		} else {
-			String aux = notasCorazon[1];
-			notasCorazon[1] = notaCorazon;
-			notasCorazon[2] = aux;
-		}
+	public void addNotaSalida(String nota) {
+	    addNota(notasSalida, nota);
 	}
-	
-	public void addNotaBase(String notaBase) {
-		if (notasBase[1] == null || notasBase[2] == null) {			
-			for (int i = 0; i < notasBase.length; i++) {
-				if(notasBase[i] == null) {
-					notasBase[i] = notaBase;
-				}
-			}
-		} else {
-			String aux = notasBase[1];
-			notasBase[1] = notaBase;
-			notasBase[2] = aux;
-		}
+
+	public void addNotaCorazon(String nota) {
+	    addNota(notasCorazon, nota);
+	}
+
+	public void addNotaBase(String nota) {
+	    addNota(notasBase, nota);
 	}
 	
 	@Override
