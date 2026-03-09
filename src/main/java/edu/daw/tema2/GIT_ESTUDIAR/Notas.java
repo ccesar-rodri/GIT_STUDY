@@ -1,5 +1,7 @@
 package edu.daw.tema2.GIT_ESTUDIAR;
 
+import java.util.Random;
+
 public class Notas {
 
 	private String[] notasSalida;
@@ -37,6 +39,12 @@ public class Notas {
 
 	public void setNotasBase(String[] notasBase) {
 		this.notasBase = notasBase;
+	}
+	
+	public int aleatorio(int numeroMaximo){
+		Random r = new Random();
+		int aleatorio = r.nextInt(numeroMaximo);
+		return aleatorio;
 	}
 	
 	private void addNota(String[] notas, String nota) {
